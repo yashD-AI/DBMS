@@ -1,0 +1,159 @@
+USE StudentManagementSystem;
+
+-- =========================================
+-- FILTERING DATA USING WHERE CLAUSE
+-- =========================================
+
+-- Find students above age 21
+SELECT *
+FROM Student
+WHERE Age > 21;
+
+-- Find students from Pune
+SELECT *
+FROM Student
+WHERE Address = 'Pune';
+
+-- Find courses taught by InstructorID 101
+SELECT *
+FROM Course
+WHERE InstructorID = 101;
+
+-- Find instructor from Computer Science department
+SELECT *
+FROM Instructor
+WHERE Department = 'Computer Science';
+
+-- Find enrollments after specific date
+SELECT *
+FROM Enrollment
+WHERE EnrollmentDate > '2026-01-15';
+
+-- =========================================
+-- SORTING DATA USING ORDER BY
+-- =========================================
+
+-- Sort students alphabetically by name
+SELECT *
+FROM Student
+ORDER BY Name ASC;
+
+-- Sort students by age descending
+SELECT *
+FROM Student
+ORDER BY Age DESC;
+
+-- Sort courses by credits
+SELECT *
+FROM Course
+ORDER BY Credits DESC;
+
+-- Sort instructors by department
+SELECT *
+FROM Instructor
+ORDER BY Department ASC;
+
+-- =========================================
+-- AGGREGATION USING GROUP BY
+-- =========================================
+
+-- Count students enrolled in each course
+SELECT 
+    c.CourseName,
+    COUNT(e.StudentID) AS TotalStudents
+FROM Course c
+JOIN Enrollment e
+ON c.CourseID = e.CourseID
+GROUP BY c.CourseName;
+
+-- Average age of students
+SELECT 
+    AVG(Age) AS AverageAge
+FROM Student;
+
+-- Maximum age
+SELECT 
+    MAX(Age) AS MaximumAge
+FROM Student;
+
+-- Minimum age
+SELECT 
+    MIN(Age) AS MinimumAge
+FROM Student;
+
+-- Count students city-wise
+SELECT 
+    Address,
+    COUNT(StudentID) AS StudentCount
+FROM Student
+GROUP BY Address;
+
+-- =========================================
+-- NESTED SUBQUERIES
+-- =========================================
+
+-- Find students enrolled in 'Java Programming'
+SELECT Name
+FROM Student
+WHERE StudentID IN (
+    SELECT StudentID
+    FROM Enrollment
+    WHERE CourseID = (
+        SELECT CourseID
+        FROM Course
+        WHERE CourseName = 'Java Programming'
+    )
+);
+
+-- Find course with maximum credits
+SELECT *
+FROM Course
+WHERE Credits = (
+    SELECT MAX(Credits)
+    FROM Course
+);
+
+-- Find instructors teaching courses with credits greater than 3
+SELECT *
+FROM Instructor
+WHERE InstructorID IN (
+    SELECT InstructorID
+    FROM Course
+    WHERE Credits > 3
+);
+
+-- Find students older than average age
+SELECT *
+FROM Student
+WHERE Age > (
+    SELECT AVG(Age)
+    FROM Student
+);
+
+-- Find courses having more than 1 student enrolled
+SELECT CourseName
+FROM Course
+WHERE CourseID IN (
+    SELECT CourseID
+    FROM Enrollment
+    GROUP BY CourseID
+    HAVING COUNT(StudentID) > 1
+);
+
+-- =========================================
+-- COMBINED QUERY
+-- =========================================
+
+-- Display student name, course name and instructor
+SELECT 
+    s.Name AS StudentName,
+    c.CourseName,
+    i.Name AS InstructorName
+FROM Student s
+JOIN Enrollment e
+ON s.StudentID = e.StudentID
+JOIN Course c
+ON e.CourseID = c.CourseID
+JOIN Instructor i
+ON c.InstructorID = i.InstructorID
+ORDER BY s.Name ASC;

@@ -1,0 +1,112 @@
+USE StudentManagementSystem;
+
+-- =========================================
+-- CREATE VIEW FOR STUDENT COURSE DETAILS
+-- =========================================
+
+CREATE VIEW StudentCourseView AS
+SELECT 
+    s.StudentID,
+    s.Name AS StudentName,
+    s.Email,
+    c.CourseID,
+    c.CourseName,
+    c.Credits,
+    e.EnrollmentDate
+FROM Student s
+JOIN Enrollment e 
+    ON s.StudentID = e.StudentID
+JOIN Course c 
+    ON e.CourseID = c.CourseID;
+
+-- =========================================
+-- DISPLAY VIEW DATA
+-- =========================================
+
+SELECT * FROM StudentCourseView;
+
+-- =========================================
+-- CREATE VIEW FOR COURSE & INSTRUCTOR DETAILS
+-- =========================================
+
+CREATE VIEW CourseInstructorView AS
+SELECT
+    c.CourseID,
+    c.CourseName,
+    c.Credits,
+    i.Name AS InstructorName,
+    i.Department
+FROM Course c
+JOIN Instructor i
+    ON c.InstructorID = i.InstructorID;
+
+-- =========================================
+-- DISPLAY COURSE-INSTRUCTOR VIEW
+-- =========================================
+
+SELECT * FROM CourseInstructorView;
+
+-- =========================================
+-- UPDATE RECORD USING VIEW
+-- =========================================
+
+UPDATE StudentCourseView
+SET Email = 'newyash@gmail.com'
+WHERE StudentID = 1;
+
+-- VERIFY UPDATE
+SELECT * FROM Student WHERE StudentID = 1;
+
+-- =========================================
+-- DELETE RECORD USING VIEW
+-- =========================================
+
+DELETE FROM StudentCourseView
+WHERE StudentID = 6
+AND CourseID = 202;
+
+-- VERIFY DELETE
+SELECT * FROM Enrollment;
+
+-- =========================================
+-- INDEXING FOR PERFORMANCE OPTIMIZATION
+-- =========================================
+
+-- CREATE INDEX ON STUDENT NAME
+CREATE INDEX idx_student_name
+ON Student(Name);
+
+-- CREATE INDEX ON COURSE NAME
+CREATE INDEX idx_course_name
+ON Course(CourseName);
+
+-- CREATE INDEX ON ENROLLMENT STUDENT ID
+CREATE INDEX idx_enrollment_student
+ON Enrollment(StudentID);
+
+-- =========================================
+-- PERFORMANCE TEST QUERY
+-- =========================================
+
+EXPLAIN
+SELECT *
+FROM Student
+WHERE Name = 'Yash Devale';
+
+-- =========================================
+-- SEARCH QUERY USING INDEX
+-- =========================================
+
+SELECT *
+FROM Student
+WHERE Name = 'Yash Devale';
+
+-- =========================================
+-- SHOW INDEXES
+-- =========================================
+
+SHOW INDEX FROM Student;
+
+SHOW INDEX FROM Course;
+
+SHOW INDEX FROM Enrollment;

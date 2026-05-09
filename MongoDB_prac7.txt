@@ -1,0 +1,195 @@
+// =========================================
+// MONGODB - NOSQL DATABASE
+// CRUD, AGGREGATION & INDEXING
+// =========================================
+
+// =========================================
+// CREATE DATABASE
+// =========================================
+
+use UserManagementDB
+
+// =========================================
+// CREATE COLLECTION & INSERT DATA
+// =========================================
+
+db.users.insertMany([
+{
+    userId: 1,
+    name: "Yash Devale",
+    age: 21,
+    city: "Pune",
+    department: "IT",
+    sales: 50000
+},
+{
+    userId: 2,
+    name: "Sujal Malla",
+    age: 22,
+    city: "Mumbai",
+    department: "HR",
+    sales: 35000
+},
+{
+    userId: 3,
+    name: "Jaysingh Suryavanshi",
+    age: 23,
+    city: "Nashik",
+    department: "IT",
+    sales: 42000
+},
+{
+    userId: 4,
+    name: "Dugesh Chavan",
+    age: 24,
+    city: "Satara",
+    department: "Finance",
+    sales: 28000
+},
+{
+    userId: 5,
+    name: "Suraj Pawar",
+    age: 20,
+    city: "Kolhapur",
+    department: "Marketing",
+    sales: 31000
+}
+])
+
+// =========================================
+// READ OPERATIONS
+// =========================================
+
+// Display all users
+db.users.find()
+
+// Find users from Pune
+db.users.find({ city: "Pune" })
+
+// Find users with age greater than 21
+db.users.find({ age: { $gt: 21 } })
+
+// =========================================
+// UPDATE OPERATIONS
+// =========================================
+
+// Update sales of Yash
+db.users.updateOne(
+    { name: "Yash Devale" },
+    { $set: { sales: 60000 } }
+)
+
+// Update department
+db.users.updateOne(
+    { userId: 5 },
+    { $set: { department: "Sales" } }
+)
+
+// =========================================
+// DELETE OPERATIONS
+// =========================================
+
+// Delete one user
+db.users.deleteOne({ userId: 4 })
+
+// =========================================
+// DISPLAY UPDATED DATA
+// =========================================
+
+db.users.find()
+
+// =========================================
+// AGGREGATION QUERIES
+// =========================================
+
+// Calculate total sales
+db.users.aggregate([
+{
+    $group: {
+        _id: null,
+        TotalSales: { $sum: "$sales" }
+    }
+}
+])
+
+// Calculate average age
+db.users.aggregate([
+{
+    $group: {
+        _id: null,
+        AverageAge: { $avg: "$age" }
+    }
+}
+])
+
+// Department-wise total sales
+db.users.aggregate([
+{
+    $group: {
+        _id: "$department",
+        DepartmentSales: { $sum: "$sales" }
+    }
+}
+])
+
+// Maximum sales
+db.users.aggregate([
+{
+    $group: {
+        _id: null,
+        MaxSales: { $max: "$sales" }
+    }
+}
+])
+
+// Minimum sales
+db.users.aggregate([
+{
+    $group: {
+        _id: null,
+        MinSales: { $min: "$sales" }
+    }
+}
+])
+
+// =========================================
+// SORTING
+// =========================================
+
+// Sort by age ascending
+db.users.find().sort({ age: 1 })
+
+// Sort by sales descending
+db.users.find().sort({ sales: -1 })
+
+// =========================================
+// CREATE INDEXES
+// =========================================
+
+// Create index on name
+db.users.createIndex({ name: 1 })
+
+// Create index on department
+db.users.createIndex({ department: 1 })
+
+// Create compound index
+db.users.createIndex({ city: 1, age: -1 })
+
+// =========================================
+// VIEW INDEXES
+// =========================================
+
+db.users.getIndexes()
+
+// =========================================
+// PERFORMANCE CHECK
+// =========================================
+
+// Query execution statistics
+db.users.find({ name: "Yash Devale" }).explain("executionStats")
+
+// =========================================
+// DROP INDEX (OPTIONAL)
+// =========================================
+
+// db.users.dropIndex({ name: 1 })

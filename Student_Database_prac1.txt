@@ -1,0 +1,114 @@
+-- =========================================
+-- DATABASE CREATION
+-- =========================================
+
+CREATE DATABASE StudentManagementSystem;
+
+USE StudentManagementSystem;
+
+-- =========================================
+-- TABLE: STUDENT
+-- =========================================
+
+CREATE TABLE Student (
+    StudentID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    Email VARCHAR(100),
+    Age INT,
+    Address VARCHAR(200)
+);
+
+-- =========================================
+-- TABLE: INSTRUCTOR
+-- =========================================
+
+CREATE TABLE Instructor (
+    InstructorID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    Email VARCHAR(100),
+    Department VARCHAR(100)
+);
+
+-- =========================================
+-- TABLE: COURSE
+-- =========================================
+
+CREATE TABLE Course (
+    CourseID INT PRIMARY KEY,
+    CourseName VARCHAR(100),
+    Credits INT,
+    InstructorID INT,
+    FOREIGN KEY (InstructorID) REFERENCES Instructor(InstructorID)
+);
+
+-- =========================================
+-- TABLE: ENROLLMENT
+-- =========================================
+
+CREATE TABLE Enrollment (
+    EnrollmentID INT PRIMARY KEY,
+    StudentID INT,
+    CourseID INT,
+    EnrollmentDate DATE,
+    FOREIGN KEY (StudentID) REFERENCES Student(StudentID),
+    FOREIGN KEY (CourseID) REFERENCES Course(CourseID)
+);
+
+-- =========================================
+-- INSERT VALUES INTO STUDENT
+-- =========================================
+
+INSERT INTO Student VALUES
+(1, 'Yash Devale', 'yash@gmail.com', 21, 'Pune'),
+(2, 'Sujal Malla', 'sujal@gmail.com', 22, 'Mumbai'),
+(3, 'Jaysingh Suryavanshi', 'jaysingh@gmail.com', 21, 'Nashik'),
+(4, 'Dugesh Chavan', 'dugesh@gmail.com', 23, 'Satara'),
+(5, 'Suraj Pawar', 'suraj@gmail.com', 20, 'Kolhapur'),
+(6, 'Rohit Patil', 'rohit@gmail.com', 22, 'Solapur');
+
+-- =========================================
+-- INSERT VALUES INTO INSTRUCTOR
+-- =========================================
+
+INSERT INTO Instructor VALUES
+(101, 'Dr. Sharma', 'sharma@gmail.com', 'Computer Science'),
+(102, 'Prof. Kulkarni', 'kulkarni@gmail.com', 'Information Technology'),
+(103, 'Dr. Mehta', 'mehta@gmail.com', 'Artificial Intelligence'),
+(104, 'Prof. Joshi', 'joshi@gmail.com', 'Data Science'),
+(105, 'Dr. Patil', 'patil@gmail.com', 'Cyber Security');
+
+-- =========================================
+-- INSERT VALUES INTO COURSE
+-- =========================================
+
+INSERT INTO Course VALUES
+(201, 'Database Management System', 4, 101),
+(202, 'Java Programming', 3, 102),
+(203, 'Machine Learning', 4, 103),
+(204, 'Data Analytics', 3, 104),
+(205, 'Network Security', 4, 105);
+
+-- =========================================
+-- INSERT VALUES INTO ENROLLMENT
+-- =========================================
+
+INSERT INTO Enrollment VALUES
+(301, 1, 201, '2026-01-10'),
+(302, 1, 202, '2026-01-12'),
+(303, 2, 203, '2026-01-15'),
+(304, 3, 201, '2026-01-16'),
+(305, 4, 204, '2026-01-18'),
+(306, 5, 205, '2026-01-20'),
+(307, 6, 202, '2026-01-22');
+
+-- =========================================
+-- DISPLAY TABLE DATA
+-- =========================================
+
+SELECT * FROM Student;
+
+SELECT * FROM Instructor;
+
+SELECT * FROM Course;
+
+SELECT * FROM Enrollment;

@@ -1,0 +1,230 @@
+// =========================================
+// CASE STUDY:
+// SOCIAL MEDIA DATA PROCESSING USING MONGODB
+// =========================================
+
+// =========================================
+// CREATE DATABASE
+// =========================================
+
+use SocialMediaDB
+
+// =========================================
+// CREATE COLLECTION AND IMPORT DATA
+// =========================================
+
+db.posts.insertMany([
+{
+    postId: 1,
+    username: "yash_devale",
+    content: "Learning MongoDB is amazing! #MongoDB #NoSQL #Database",
+    likes: 120,
+    comments: 15,
+    hashtags: ["MongoDB", "NoSQL", "Database"],
+    location: "Pune",
+    postDate: new Date("2026-04-01")
+},
+{
+    postId: 2,
+    username: "sujal_malla",
+    content: "AI and ML are shaping the future. #AI #MachineLearning",
+    likes: 220,
+    comments: 40,
+    hashtags: ["AI", "MachineLearning"],
+    location: "Mumbai",
+    postDate: new Date("2026-04-02")
+},
+{
+    postId: 3,
+    username: "jaysingh_s",
+    content: "Building projects using Python. #Python #Coding",
+    likes: 180,
+    comments: 25,
+    hashtags: ["Python", "Coding"],
+    location: "Nashik",
+    postDate: new Date("2026-04-03")
+},
+{
+    postId: 4,
+    username: "dugesh_chavan",
+    content: "Cyber Security is important today. #CyberSecurity #IT",
+    likes: 160,
+    comments: 18,
+    hashtags: ["CyberSecurity", "IT"],
+    location: "Satara",
+    postDate: new Date("2026-04-04")
+},
+{
+    postId: 5,
+    username: "suraj_pawar",
+    content: "Big data analytics with MongoDB. #BigData #MongoDB",
+    likes: 250,
+    comments: 50,
+    hashtags: ["BigData", "MongoDB"],
+    location: "Kolhapur",
+    postDate: new Date("2026-04-05")
+}
+])
+
+// =========================================
+// DISPLAY ALL POSTS
+// =========================================
+
+db.posts.find()
+
+// =========================================
+// FILTER QUERIES
+// =========================================
+
+// Find posts with likes greater than 150
+db.posts.find({
+    likes: { $gt: 150 }
+})
+
+// Find posts from Pune
+db.posts.find({
+    location: "Pune"
+})
+
+// Find posts containing MongoDB hashtag
+db.posts.find({
+    hashtags: "MongoDB"
+})
+
+// =========================================
+// SORTING
+// =========================================
+
+// Sort posts by likes descending
+db.posts.find().sort({
+    likes: -1
+})
+
+// Sort posts by date ascending
+db.posts.find().sort({
+    postDate: 1
+})
+
+// =========================================
+// AGGREGATION QUERIES
+// =========================================
+
+// Total likes on all posts
+db.posts.aggregate([
+{
+    $group: {
+        _id: null,
+        TotalLikes: { $sum: "$likes" }
+    }
+}
+])
+
+// Average likes
+db.posts.aggregate([
+{
+    $group: {
+        _id: null,
+        AverageLikes: { $avg: "$likes" }
+    }
+}
+])
+
+// Top trending hashtags
+db.posts.aggregate([
+{
+    $unwind: "$hashtags"
+},
+{
+    $group: {
+        _id: "$hashtags",
+        Count: { $sum: 1 }
+    }
+},
+{
+    $sort: {
+        Count: -1
+    }
+}
+])
+
+// Most liked post
+db.posts.aggregate([
+{
+    $sort: {
+        likes: -1
+    }
+},
+{
+    $limit: 1
+}
+])
+
+// Location-wise total posts
+db.posts.aggregate([
+{
+    $group: {
+        _id: "$location",
+        TotalPosts: { $sum: 1 }
+    }
+}
+])
+
+// =========================================
+// UPDATE QUERY
+// =========================================
+
+// Increase likes
+db.posts.updateOne(
+{
+    username: "yash_devale"
+},
+{
+    $set: {
+        likes: 140
+    }
+}
+)
+
+// =========================================
+// DELETE QUERY
+// =========================================
+
+// Delete a post
+db.posts.deleteOne({
+    postId: 4
+})
+
+// =========================================
+// CREATE INDEXES
+// =========================================
+
+// Index on username
+db.posts.createIndex({
+    username: 1
+})
+
+// Index on hashtags
+db.posts.createIndex({
+    hashtags: 1
+})
+
+// Compound index
+db.posts.createIndex({
+    location: 1,
+    likes: -1
+})
+
+// =========================================
+// VIEW INDEXES
+// =========================================
+
+db.posts.getIndexes()
+
+// =========================================
+// PERFORMANCE ANALYSIS
+// =========================================
+
+// Query performance statistics
+db.posts.find({
+    hashtags: "MongoDB"
+}).explain("executionStats")

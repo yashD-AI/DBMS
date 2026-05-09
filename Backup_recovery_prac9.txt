@@ -1,0 +1,101 @@
+# =========================================
+# MYSQL DATABASE BACKUP AND RECOVERY
+# =========================================
+
+# =========================================
+# STEP 1: LOGIN TO MYSQL
+# =========================================
+
+mysql -u root -p
+
+# =========================================
+# STEP 2: SHOW DATABASES
+# =========================================
+
+SHOW DATABASES;
+
+# =========================================
+# STEP 3: CREATE SAMPLE DATABASE
+# =========================================
+
+CREATE DATABASE BackupDemoDB;
+
+USE BackupDemoDB;
+
+# =========================================
+# STEP 4: CREATE TABLE
+# =========================================
+
+CREATE TABLE Students (
+    StudentID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    Age INT,
+    City VARCHAR(100)
+);
+
+# =========================================
+# STEP 5: INSERT SAMPLE DATA
+# =========================================
+
+INSERT INTO Students VALUES
+(1, 'Yash Devale', 21, 'Pune'),
+(2, 'Sujal Malla', 22, 'Mumbai'),
+(3, 'Jaysingh Suryavanshi', 23, 'Nashik'),
+(4, 'Dugesh Chavan', 24, 'Satara'),
+(5, 'Suraj Pawar', 20, 'Kolhapur');
+
+# =========================================
+# STEP 6: VERIFY DATA
+# =========================================
+
+SELECT * FROM Students;
+
+# =========================================
+# STEP 7: EXIT MYSQL
+# =========================================
+
+exit
+
+# =========================================
+# STEP 8: TAKE DATABASE BACKUP
+# =========================================
+
+mysqldump -u root -p BackupDemoDB > BackupDemoDB.sql
+
+# =========================================
+# STEP 9: VERIFY BACKUP FILE
+# =========================================
+
+ls
+
+# OR
+
+cat BackupDemoDB.sql
+
+# =========================================
+# STEP 10: DELETE DATABASE
+# =========================================
+
+mysql -u root -p
+
+DROP DATABASE BackupDemoDB;
+
+SHOW DATABASES;
+
+exit
+
+# =========================================
+# STEP 11: RESTORE DATABASE
+# =========================================
+
+mysql -u root -p BackupDemoDB < BackupDemoDB.sql
+
+# =========================================
+# STEP 12: VERIFY RECOVERY
+# =========================================
+
+mysql -u root -p
+
+USE BackupDemoDB;
+
+SELECT * FROM Students;

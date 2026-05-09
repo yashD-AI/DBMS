@@ -1,0 +1,135 @@
+-- =========================================
+-- SALES MANAGEMENT SYSTEM
+-- STORED PROCEDURES & FUNCTIONS
+-- =========================================
+
+CREATE DATABASE SalesManagementDB;
+
+USE SalesManagementDB;
+
+-- =========================================
+-- CREATE SALES TABLE
+-- =========================================
+
+CREATE TABLE Sales (
+    SaleID INT PRIMARY KEY,
+    CustomerName VARCHAR(100),
+    ProductName VARCHAR(100),
+    Quantity INT,
+    Price DECIMAL(10,2),
+    SaleDate DATE
+);
+
+-- =========================================
+-- INSERT SAMPLE RECORDS
+-- =========================================
+
+INSERT INTO Sales VALUES
+(1, 'Yash Devale', 'Laptop', 1, 65000, '2026-03-01'),
+(2, 'Sujal Malla', 'Mobile', 2, 25000, '2026-03-02'),
+(3, 'Jaysingh Suryavanshi', 'Keyboard', 3, 1500, '2026-03-03'),
+(4, 'Dugesh Chavan', 'Mouse', 2, 800, '2026-03-04'),
+(5, 'Suraj Pawar', 'Monitor', 1, 12000, '2026-03-05');
+
+-- =========================================
+-- STORED PROCEDURE
+-- ADD NEW SALES RECORD
+-- =========================================
+
+DELIMITER //
+
+CREATE PROCEDURE AddSale(
+    IN p_SaleID INT,
+    IN p_CustomerName VARCHAR(100),
+    IN p_ProductName VARCHAR(100),
+    IN p_Quantity INT,
+    IN p_Price DECIMAL(10,2),
+    IN p_SaleDate DATE
+)
+BEGIN
+    INSERT INTO Sales
+    VALUES (
+        p_SaleID,
+        p_CustomerName,
+        p_ProductName,
+        p_Quantity,
+        p_Price,
+        p_SaleDate
+    );
+END //
+
+DELIMITER ;
+
+-- =========================================
+-- CALL STORED PROCEDURE
+-- =========================================
+
+CALL AddSale(
+    6,
+    'Rohit Patil',
+    'Printer',
+    1,
+    15000,
+    '2026-03-06'
+);
+
+-- =========================================
+-- DISPLAY SALES TABLE
+-- =========================================
+
+SELECT * FROM Sales;
+
+-- =========================================
+-- FUNCTION TO CALCULATE TOTAL SALES
+-- =========================================
+
+DELIMITER //
+
+CREATE FUNCTION TotalSales()
+RETURNS DECIMAL(12,2)
+
+DETERMINISTIC
+
+BEGIN
+
+    DECLARE total DECIMAL(12,2);
+
+    SELECT SUM(Quantity * Price)
+    INTO total
+    FROM Sales;
+
+    RETURN total;
+
+END //
+
+DELIMITER ;
+
+-- =========================================
+-- CALL FUNCTION
+-- =========================================
+
+SELECT TotalSales() AS Total_Sales_Amount;
+
+-- =========================================
+-- EXTRA PRACTICE QUERIES
+-- =========================================
+
+-- Highest sale amount
+SELECT 
+    CustomerName,
+    (Quantity * Price) AS TotalAmount
+FROM Sales
+ORDER BY TotalAmount DESC
+LIMIT 1;
+
+-- Total sales per customer
+SELECT
+    CustomerName,
+    SUM(Quantity * Price) AS TotalSales
+FROM Sales
+GROUP BY CustomerName;
+
+-- Products with quantity greater than 1
+SELECT *
+FROM Sales
+WHERE Quantity > 1;
